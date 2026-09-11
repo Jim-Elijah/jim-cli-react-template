@@ -1,0 +1,15 @@
+build
+dist
+coverage
+dist-ssr
+
+node_modules
+
+.vscode
+.github
+.husky
+
+*.md
+*.yaml
+*.min.js
+*.min.css

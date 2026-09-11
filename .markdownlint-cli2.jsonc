@@ -1,0 +1,10 @@
+{
+  "config": {
+    "default": true,
+    // Prettier / 中文文档常见长行，交由编辑器换行即可
+    "MD013": false,
+    // 允许 README 等文档使用 HTML（如换行标签）
+    "MD033": false,
+  },
+  "ignores": ["**/node_modules/**", "**/CHANGELOG.md", "**/dist/**", "**/coverage/**"],
+}

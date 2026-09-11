@@ -25,5 +25,11 @@ export default defineConfig([
       },
     },
   },
+  {
+    files: ['src/store/**/*.{ts,tsx}', 'src/router/**/*.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
   eslintConfigPrettier,
 ]);

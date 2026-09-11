@@ -2,4 +2,4 @@
 
 ### Features
 
-* Initialize React + TypeScript + Vite template with ESLint configuration, basic styling, and essential project files. 5066aa3
+- Initialize React + TypeScript + Vite template with ESLint configuration, basic styling, and essential project files. 5066aa3

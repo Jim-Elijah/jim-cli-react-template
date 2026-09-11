@@ -1,73 +1,49 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+通用 React 项目模板，包含：
 
-Currently, two official plugins are available:
+- **核心**：React 19、TypeScript、React Router、Axios、Ant Design、Sass
+- **工程化**：Vite、ESLint、Stylelint、Markdownlint、Prettier、Husky、lint-staged、Commitlint
+- **基础能力**：多环境变量、`@/` 路径别名、基础布局、404、全局 Loading、Error Boundary
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 开始
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 脚本
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+| 命令                               | 说明                              |
+| ---------------------------------- | --------------------------------- |
+| `pnpm dev`                         | 开发环境                          |
+| `pnpm build`                       | 生产构建                          |
+| `pnpm build:staging`               | 预发构建（`--mode staging`）      |
+| `pnpm preview`                     | 预览构建产物                      |
+| `pnpm lint` / `pnpm lint:fix`      | ESLint + Stylelint + Markdownlint |
+| `pnpm lint:style` / `pnpm lint:md` | 仅样式 / 仅 Markdown 检查         |
+| `pnpm format`                      | Prettier 格式化                   |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+## 目录结构
+
+```text
+src/
+├── assets/          # 静态资源与全局样式
+├── components/      # 公共组件（Layout / Loading / ErrorBoundary）
+├── router/          # 路由配置（懒加载）
+├── store/           # Context 全局状态
+├── services/        # Axios 封装与接口
+├── utils/           # 工具函数
+├── views/           # 页面
+├── App.tsx
+└── main.tsx
 ```
+
+## 环境变量
+
+通过 `.env.development` / `.env.staging` / `.env.production` 配置：
+
+- `VITE_APP_TITLE` — 应用标题
+- `VITE_API_BASE_URL` — 接口 baseURL
+- `VITE_APP_ENV` — 环境标识
